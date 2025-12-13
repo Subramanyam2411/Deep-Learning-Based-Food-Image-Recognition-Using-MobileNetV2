@@ -1,0 +1,5 @@
+# Add dependencies here (Django, TensorFlow/Keras, etc.)
+Django==5.0
+tensorflow==2.16.1
+numpy
+pillow

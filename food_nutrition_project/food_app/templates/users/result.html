@@ -1,0 +1,24 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Prediction Result{% endblock %} {% block contents %}
+
+<h1>Food Nutrition Result</h1>
+
+<h3>Prediction: <b>{{ prediction }}</b></h3>
+
+{% if nutrition %}
+<h4>Nutrition Values</h4>
+<ul>
+    <li>Calories: {{ nutrition.calories }} kcal</li>
+    <li>Protein: {{ nutrition.protein }} g</li>
+    <li>Fat: {{ nutrition.fat }} g</li>
+    <li>Carbohydrates: {{ nutrition.carbs }} g</li>
+    <li>Sugar: {{ nutrition.sugar }} g</li>
+    <li>Sodium: {{ nutrition.sodium }} mg</li>
+    <li>Fiber: {{ nutrition.fiber }} g</li>
+</ul>
+{% endif %}
+
+<h4>Uploaded Image</h4>
+<img src="{{ image_url }}" alt="Food" style="max-width:70%; border-radius:10px; margin-top:10px;">
+
+<br><br>
+<a href="{% url 'upload' %}" class="btn btn-secondary">Upload Another Image</a> {% endblock %}

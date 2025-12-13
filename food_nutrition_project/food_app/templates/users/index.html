@@ -1,0 +1,149 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home — Food Nutrition</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* GLOBAL BACKGROUND */
+        
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #f8f9fa, #ffe6e6);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        /* TOP BAR */
+        
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(52, 58, 64, 0.95);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+        }
+        /* HEADER TEXT */
+        
+        .top-bar h3 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: bold;
+            color: #ffc107;
+            letter-spacing: 1px;
+            animation: textGlow 2s infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            from {
+                text-shadow: 0 0 5px #ffda44;
+            }
+            to {
+                text-shadow: 0 0 15px #ffda44;
+            }
+        }
+        /* NAV LINKS */
+        
+        .top-bar a {
+            color: #ffffff;
+            margin-left: 25px;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        
+        .top-bar a:hover {
+            background: #ffc107;
+            color: #343a40;
+            transform: scale(1.05);
+        }
+        /* MAIN CONTENT */
+        
+        .main-content {
+            margin-top: 120px;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+        }
+        /* INFO BOX */
+        
+        .info-box {
+            max-width: 800px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 6px solid #c82333;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        
+        .info-box h4 {
+            font-weight: bold;
+            color: #c82333;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        
+        .info-box p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <h3>Food Nutrition Analyzer</h3>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'accounts:userlogin' %}">User Login</a>
+            <a href="{% url 'accounts:UserRegister' %}">User Register</a>
+            <a href="{% url 'accounts:adminlogin' %}">Admin Login</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- DESCRIPTION SECTION -->
+        <div class="info-box">
+            <p>
+                A food nutrition analyzer identifies ingredients, estimates calories and macros, and surfaces micronutrients, allergens, and personalized dietary insights. Many tools work from a meal photo or nutrition label to deliver comprehensive profiling, quality
+                scoring, and recommendations aligned to health goals. Examples include photo-based analyzers and label insight tools, as well as trackers that assess your daily intake against recommended values.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
